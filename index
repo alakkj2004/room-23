@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROOM23</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #000;
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    padding: 40px 32px;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .screen.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  .fading { animation: fadeOut 0.5s ease forwards; }
+
+  /* INTRO */
+  #screen-intro .logo-wrap {
+    animation: logoAnim 3.5s ease forwards;
+  }
+
+  @keyframes logoAnim {
+    0%   { opacity: 0; }
+    15%  { opacity: 1; }
+    70%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  #screen-intro img {
+    width: min(320px, 80vw);
+  }
+
+  /* KICKED */
+  #screen-kicked h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 14vw, 96px);
+    letter-spacing: 4px;
+    line-height: 1;
+    color: #fff;
+  }
+
+  #screen-kicked p {
+    margin-top: 16px;
+    font-size: clamp(16px, 5vw, 22px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #555;
+    text-transform: uppercase;
+  }
+
+  /* QUESTIONS */
+  .question-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 13vw, 88px);
+    letter-spacing: 3px;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 56px;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 24px;
+  }
+
+  .btn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 8vw, 48px);
+    letter-spacing: 4px;
+    background: #000;
+    color: #fff;
+    border: 3px solid #fff;
+    padding: 14px 40px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    text-transform: uppercase;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:hover, .btn:active {
+    background: #fff;
+    color: #000;
+  }
+
+  .btn.no-btn:hover, .btn.no-btn:active {
+    background: #fff;
+    color: #000;
+  }
+
+  /* JOIN */
+  #screen-join .join-btn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 16vw, 110px);
+    letter-spacing: 6px;
+    background: #000;
+    color: #fff;
+    border: 4px solid #fff;
+    padding: 20px 60px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #screen-join .join-btn:hover, #screen-join .join-btn:active {
+    background: #fff;
+    color: #000;
+  }
+
+  /* INPUT SCREENS */
+  .input-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 13vw, 86px);
+    letter-spacing: 4px;
+    color: #fff;
+    margin-bottom: 32px;
+  }
+
+  .input-field {
+    background: #000;
+    border: 0px;
+    border-bottom: 3px solid #fff;
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(28px, 8vw, 44px);
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-align: center;
+    padding: 12px 8px;
+    width: min(340px, 80vw);
+    outline: none;
+    text-transform: uppercase;
+    caret-color: #fff;
+  }
+
+  .input-field::placeholder { color: #333; }
+
+  .enter-btn {
+    margin-top: 40px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 8vw, 46px);
+    letter-spacing: 5px;
+    background: #000;
+    color: #fff;
+    border: 3px solid #fff;
+    padding: 14px 52px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .enter-btn:hover, .enter-btn:active {
+    background: #fff;
+    color: #000;
+  }
+
+  .error-msg {
+    margin-top: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+    text-transform: uppercase;
+    min-height: 20px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .error-msg.show { opacity: 1; }
+
+  /* THANKS */
+  #screen-thanks h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 15vw, 100px);
+    letter-spacing: 4px;
+    line-height: 1;
+  }
+
+  #screen-thanks p {
+    margin-top: 16px;
+    font-size: clamp(16px, 5vw, 22px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #555;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<!-- INTRO: logo flash -->
+<div class="screen active" id="screen-intro">
+  <div class="logo-wrap">
+    <img src="Room23logo.jpg" alt="ROOM23">
+  </div>
+</div>
+
+<!-- KICKED OUT -->
+<div class="screen" id="screen-kicked">
+  <h1>ACCESS<br>DENIED.</h1>
+  <p>This room isn't for you.</p>
+</div>
+
+<!-- Q1 -->
+<div class="screen" id="screen-q1">
+  <div class="question-text">YOU LIKE<br>EDM?</div>
+  <div class="btn-row">
+    <button class="btn" onclick="nextQuestion('screen-q2')">YES</button>
+    <button class="btn no-btn" onclick="kick()">NO</button>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="screen" id="screen-q2">
+  <div class="question-text">YOU LIKE<br>UNCONVENTIONAL<br>SPACE?</div>
+  <div class="btn-row">
+    <button class="btn" onclick="nextQuestion('screen-q3')">YES</button>
+    <button class="btn no-btn" onclick="kick()">NO</button>
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="screen" id="screen-q3">
+  <div class="question-text">YOU LIKE<br>YOUR TIME<br>WELL SPENT?</div>
+  <div class="btn-row">
+    <button class="btn" onclick="nextQuestion('screen-join')">YES</button>
+    <button class="btn no-btn" onclick="kick()">NO</button>
+  </div>
+</div>
+
+<!-- JOIN -->
+<div class="screen" id="screen-join">
+  <button class="join-btn" onclick="nextQuestion('screen-name')">JOIN?</button>
+</div>
+
+<!-- NAME INPUT -->
+<div class="screen" id="screen-name">
+  <div class="input-label">NAME?</div>
+  <input class="input-field" id="name-input" type="text" maxlength="15" placeholder="YOUR NAME" autocomplete="off" autocorrect="off" spellcheck="false">
+  <button class="enter-btn" onclick="submitName()">ENTER</button>
+  <div class="error-msg" id="name-error">ENTER YOUR NAME</div>
+</div>
+
+<!-- PHONE INPUT -->
+<div class="screen" id="screen-phone">
+  <div class="input-label">PHONE<br>NUMBER?</div>
+  <input class="input-field" id="phone-input" type="tel" placeholder="+45 00 00 00 00" autocomplete="off">
+  <button class="enter-btn" onclick="submitPhone()">ENTER</button>
+  <div class="error-msg" id="phone-error">ENTER A VALID NUMBER</div>
+</div>
+
+<!-- THANK YOU -->
+<div class="screen" id="screen-thanks">
+  <h1>YOU'RE IN.</h1>
+  <p>See you in the room.</p>
+</div>
+
+<script>
+  const SHEET_ID = '1ZWmwTmRHTsyyHHx5HbSOkBpV4Z37Cz7sE295iD_uV3o';
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzLVlKXP6GQI7Gxlmf_7-IO0b72238CysqYsHLTnSWnEiJDG56UkjMmopfas-QKrMDs/exec';
+
+  let userName = '';
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => {
+      s.classList.remove('active');
+    });
+    const target = document.getElementById(id);
+    target.classList.add('active');
+  }
+
+  function nextQuestion(targetId) {
+    const current = document.querySelector('.screen.active');
+    current.classList.add('fading');
+    setTimeout(() => {
+      current.classList.remove('fading');
+      showScreen(targetId);
+    }, 500);
+  }
+
+  function kick() {
+    nextQuestion('screen-kicked');
+  }
+
+  function submitName() {
+    const val = document.getElementById('name-input').value.trim();
+    const err = document.getElementById('name-error');
+    if (!val) {
+      err.classList.add('show');
+      return;
+    }
+    err.classList.remove('show');
+    userName = val;
+    nextQuestion('screen-phone');
+  }
+
+  function submitPhone() {
+    const val = document.getElementById('phone-input').value.trim();
+    const err = document.getElementById('phone-error');
+    const cleaned = val.replace(/[\s\-\(\)]/g, '');
+    if (cleaned.length < 8 || !/^\+?\d+$/.test(cleaned)) {
+      err.classList.add('show');
+      return;
+    }
+    err.classList.remove('show');
+    saveToSheet(userName, val);
+    nextQuestion('screen-thanks');
+  }
+
+  async function saveToSheet(name, phone) {
+    const date = new Date().toISOString();
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, phone, date })
+      });
+    } catch(e) {
+      console.error('Sheet save failed', e);
+    }
+  }
+
+  document.getElementById('name-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') submitName();
+  });
+
+  document.getElementById('phone-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') submitPhone();
+  });
+
+  setTimeout(() => {
+    nextQuestion('screen-q1');
+  }, 3800);
+</script>
+</body>
+</html>
